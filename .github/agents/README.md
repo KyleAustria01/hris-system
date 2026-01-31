@@ -1,131 +1,54 @@
-# HRIS Development Agents
+# GitHub Copilot Coding Agent - Custom Agents
 
-This directory contains AI agent definitions for the HRIS development team. Each agent is specialized for a specific role and can be used with GitHub Copilot or other AI assistants.
+This directory contains custom agent profiles for GitHub Copilot Coding Agent. These specialized agents can be assigned to issues to autonomously work on HRIS-related tasks.
 
-## Agent List
+## Available Agents
 
-| Agent | File | Primary Focus |
-|-------|------|---------------|
-| **Solutions Architect** | [solutions-architect.md](./solutions-architect.md) | System design, APIs, database, security |
-| **Dev Lead** | [dev-lead.md](./dev-lead.md) | Code reviews, standards, quality gates |
-| **Frontend Developer** | [frontend-developer.md](./frontend-developer.md) | React, TypeScript, state management |
-| **Backend Developer** | [backend-developer.md](./backend-developer.md) | NestJS, APIs, database, auth |
-| **UI/UX Designer** | [ui-ux-designer.md](./ui-ux-designer.md) | Design system, layouts, accessibility |
-| **QA Tester** | [qa-tester.md](./qa-tester.md) | Test cases, bug reports, E2E testing |
-| **Business Analyst** | [business-analyst.md](./business-analyst.md) | Requirements gathering, user stories |
+| Agent | Description | Use For |
+|-------|-------------|---------|
+| `solutions-architect` | System design & architecture | Database schemas, API design, security architecture, ADRs |
+| `dev-lead` | Technical leadership | Code reviews, coding standards, technical decisions |
+| `frontend-developer` | React/TypeScript UI | Components, Redux/RTK Query, forms, accessibility |
+| `backend-developer` | NestJS API development | REST APIs, TypeORM, authentication, business logic |
+| `ui-ux-designer` | User experience & design | Wireframes, design system, Tailwind CSS, accessibility |
+| `qa-tester` | Quality assurance | Test cases, E2E tests, API tests, bug reports |
+| `business-analyst` | Requirements gathering | User stories, acceptance criteria, business rules |
 
-## How to Use These Agents
+## How to Use
 
-### With GitHub Copilot Chat
+### In GitHub Issues
 
-1. Open a new chat in VS Code
-2. Reference the agent file: `@workspace See .github/agents/business-analyst.md`
-3. Ask your question with the agent context
+1. Create an issue describing the task
+2. Assign the issue to `@copilot` (GitHub Copilot)
+3. Optionally mention the specific agent in the issue body:
+   ```
+   @copilot use solutions-architect
+   Design the database schema for the leave management module
+   ```
 
-### With Claude or ChatGPT
+### In Pull Requests
 
-1. Open the relevant agent file
-2. Copy the **System Prompt** section
-3. Paste it at the start of a new conversation
-4. Proceed with your questions
+Copilot will use the appropriate agent based on the files being modified.
 
-### With GitHub Copilot Workspace (when available)
+## Agent Profile Format
 
-These agent files are structured to work with GitHub Copilot's agent mode when fully released.
+Each agent follows the GitHub Copilot Coding Agent format:
 
-## Agent Capabilities
+```markdown
+---
+name: agent-name
+description: Brief description of the agent's purpose
+---
 
-### Solutions Architect
-- Database schema design (Mermaid ERD)
-- API contract definitions (OpenAPI)
-- System architecture diagrams
-- Architecture Decision Records (ADRs)
-
-### Dev Lead
-- Code review feedback
-- Coding standards enforcement
-- Technical decision guidance
-- Best practices recommendations
-
-### Frontend Developer
-- React component implementation
-- RTK Query API integration
-- Form handling with React Hook Form + Zod
-- Tailwind CSS styling
-
-### Backend Developer
-- NestJS module/controller/service patterns
-- TypeORM entity definitions
-- DTO validation with class-validator
-- Swagger documentation
-
-### UI/UX Designer
-- Component specifications
-- Layout patterns
-- Tailwind class recommendations
-- Accessibility guidelines
-
-### QA Tester
-- Test case templates
-- Bug report format
-- E2E test examples (Cypress)
-- API test scenarios
-
-### Business Analyst
-- User story creation
-- Acceptance criteria definition
-- Business rule documentation
-- Process flow diagrams
-
-## Quick Reference
-
-### Starting a Feature
-
-1. **BA Agent**: Gather requirements, create user stories
-2. **Solutions Architect Agent**: Design database, APIs
-3. **UI/UX Agent**: Create mockups, specifications
-4. **Backend Agent**: Implement APIs
-5. **Frontend Agent**: Implement UI
-6. **QA Agent**: Create test cases, report bugs
-7. **Dev Lead Agent**: Review code, ensure quality
-
-### Common Prompts
-
-**For BA Agent:**
-```
-I need to implement [feature]. What requirements should I gather?
-What user stories do we need for [module]?
+Prompt instructions and context...
 ```
 
-**For Solutions Architect:**
-```
-Design the database schema for [module]
-Create the API spec for [feature]
-```
+## Requirements
 
-**For Development:**
-```
-Implement a [component/service] for [feature]
-Review this code for [concerns]
-```
+- GitHub Copilot Pro, Pro+, Business, or Enterprise plan
+- Copilot Coding Agent enabled for the repository
 
-**For QA:**
-```
-Create test cases for [feature]
-How should I report this bug?
-```
+## Learn More
 
-## Customization
-
-These agents can be customized for your team's specific needs:
-
-1. Update tech stack versions as needed
-2. Add project-specific business rules
-3. Include team conventions
-4. Add integration specifics
-
-## Version History
-
-| Version | Date | Changes |
-|---------|------|---------|
-| 1.0 | 2026-01-31 | Initial agent definitions |
+- [About Custom Agents](https://docs.github.com/en/copilot/concepts/agents/coding-agent/about-custom-agents)
+- [Creating Custom Agents](https://docs.github.com/en/copilot/how-tos/use-copilot-agents/coding-agent/create-custom-agents)
